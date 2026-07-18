@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Atlante verificato delle opere d'arte conservate nelle istituzioni culturali italiane.">
+  <title>Atlante delle opere d’arte in Italia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Atlante, torna alla home"><span class="brand-mark">A</span><span>ATLANTE<small>Opere d’arte in Italia</small></span></a>
+    <nav aria-label="Navigazione principale">
+      <button data-page="home" class="nav-link active">Esplora</button>
+      <button data-page="map" class="nav-link">Mappa</button>
+      <button data-page="sources" class="nav-link">Fonti</button>
+      <button data-page="archive" class="nav-link">Archivio <span id="historyCount" class="counter">0</span></button>
+    </nav>
+    <button class="admin-link" data-page="admin" aria-label="Apri revisione dati">Revisione</button>
+  </header>
+
+  <main id="main">
+    <section id="home" class="page active">
+      <div class="hero">
+        <p class="eyebrow">Patrimonio culturale italiano · fonti verificate</p>
+        <h1>Ogni opera ha<br><em>un luogo e una storia.</em></h1>
+        <p class="hero-copy">Cerca artisti, capolavori e collezioni nei musei e nelle istituzioni culturali italiane.</p>
+        <form id="searchForm" class="search-box">
+          <label class="sr-only" for="query">Fai una domanda sull’arte in Italia</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="query" autocomplete="off" placeholder="Es. In quali musei del Lazio si trovano opere di Caravaggio?">
+          <button type="submit">Cerca <span>→</span></button>
+        </form>
+        <div class="examples" aria-label="Domande di esempio">
+          <span>Prova una ricerca</span>
+          <button>Caravaggio nel Lazio</button><button>Capolavori del Museo Barracco</button><button>Tiziano a Napoli</button><button>La Flagellazione di Cristo</button>
+        </div>
+      </div>
+      <div class="trust-strip">
+        <div><b>Fonti prima di tutto</b><span>Schede ufficiali e cataloghi istituzionali</span></div>
+        <div><b>Collocazioni prudenti</b><span>Collezione ed esposizione non sono sinonimi</span></div>
+        <div><b>Verifica trasparente</b><span>Data e attendibilità per ogni risultato</span></div>
+      </div>
+    </section>
+
+    <section id="results" class="page results-page">
+      <div class="results-head">
+        <button id="backHome" class="back">← Nuova ricerca</button>
+        <p class="eyebrow">Risultati verificati</p>
+        <h2 id="resultQuestion"></h2>
+        <div id="interpretation" class="interpretation"></div>
+      </div>
+      <div id="summaryCards" class="summary-cards"></div>
+      <div class="workspace">
+        <aside class="filters" aria-label="Filtri dei risultati">
+          <div class="filter-title"><b>Filtra i risultati</b><button id="resetFilters">Azzera</button></div>
+          <label>Regione<select id="regionFilter"><option value="">Tutte</option></select></label>
+          <label>Città<select id="cityFilter"><option value="">Tutte</option></select></label>
+          <label>Istituzione<select id="museumFilter"><option value="">Tutte</option></select></label>
+          <label>Tipologia<select id="typeFilter"><option value="">Tutte</option></select></label>
+          <label>Attendibilità<select id="trustFilter"><option value="">Tutte</option><option>Confermato da fonte ufficiale</option><option>Confermato da più fonti istituzionali</option></select></label>
+          <label class="check"><input id="displayFilter" type="checkbox"> Solo opere esposte</label>
+        </aside>
+        <div class="results-content">
+          <div class="viewbar">
+            <p><b id="shownCount">0</b> risultati <span id="updatedLabel"></span></p>
+            <div class="view-tabs" role="tablist"><button data-view="synthesis" class="active">Sintesi</button><button data-view="cards">Schede</button><button data-view="table">Tabella</button></div>
+          </div>
+          <div id="resultsContainer" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="page simple-page"><p class="eyebrow">Geografia delle collezioni</p><h2>La mappa dell’Atlante</h2><p class="lead">Le istituzioni presenti nell’archivio dimostrativo, localizzate senza servizi cartografici esterni.</p><div id="italyMap" class="map-wrap"></div></section>
+    <section id="sources" class="page simple-page"><p class="eyebrow">Metodo</p><h2>Fonti e attendibilità</h2><div class="method-grid"><article><span>01</span><h3>Fonte primaria</h3><p>Privilegiamo la scheda dell’opera pubblicata dal museo, seguita dai portali del Ministero della Cultura e dagli enti territoriali.</p></article><article><span>02</span><h3>Stato dell’opera</h3><p>“Appartiene alla collezione” non significa necessariamente “visibile”. Lo stato è dichiarato solo se confermato dalla fonte.</p></article><article><span>03</span><h3>Data di controllo</h3><p>Ogni record conserva l’ultima verifica. Informazioni storiche o non complete sono segnalate, mai colmate per deduzione.</p></article></div><div class="legend"><h3>Scala di attendibilità</h3><p><i class="dot strong"></i><b>Confermato da più fonti istituzionali</b> — due o più riscontri ufficiali.</p><p><i class="dot good"></i><b>Confermato da fonte ufficiale</b> — scheda del museo o ente titolare.</p><p><i class="dot caution"></i><b>Probabile, ma da verificare</b> — fonte indiretta o collocazione non aggiornata.</p></div></section>
+    <section id="archive" class="page simple-page"><p class="eyebrow">Cronologia locale</p><h2>Le tue ricerche</h2><p class="lead">Salvate soltanto in questo browser.</p><div id="historyList" class="history-list"></div></section>
+    <section id="admin" class="page simple-page"><p class="eyebrow">Controllo editoriale</p><h2>Revisione dei dati</h2><p class="lead">Contrassegna le schede controllate manualmente. In questa demo le modifiche restano nel browser.</p><div id="adminList" class="admin-list"></div></section>
+  </main>
+
+  <footer><div class="brand"><span class="brand-mark">A</span><span>ATLANTE<small>Opere d’arte in Italia</small></span></div><p>Prototipo di ricerca culturale · I dati di visita vanno sempre verificati sul sito dell’istituzione.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
